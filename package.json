@@ -1,0 +1,36 @@
+{
+  "name": "dsh-read-together",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "陪读：导入 txt / docx，自动切章切节（一次 200~300 字，不截断句子和章节），右侧有个跟着你一节一节读、会开口也会闭嘴的朋友。",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "text.js",
+    "files.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": ["dsh", "dsh-plugin", "reading", "novel", "companion"],
+  "license": "MIT"
+}
